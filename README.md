@@ -1,6 +1,6 @@
 # mktxt
 
-**mktxt** is a blazingly fast, deterministic context bundler designed to package source code for consumption by AI agents and LLMs. 
+**mktxt** is a deterministic context bundler designed to package source code for consumption by AI agents and LLMs. 
 
 Instead of dumping raw text into a prompt, `mktxt` produces a verifiable **MKTCTX/5** artifact. It extracts dependency graphs, parses AST outlines (via [Graft](https://github.com/flyingrobots/graft)), automatically converts binary PDFs to text, and embeds files using cryptographic hash framing so agents receive a structured, mathematically verified working set.
 
