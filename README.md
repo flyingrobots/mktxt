@@ -120,6 +120,30 @@ npm run mcp
 4. **Edges**: A directed dependency graph of the codebase slice.
 5. **Payload**: The exact byte-perfect source code embedded inside chunked demarcations.
 
+```text
+┌───────────────────────────────────────────────────────────────┐
+│        Header: request metadata and execution policies        │
+└───────────────────────────────────────────────────────────────┘                                                                                             
+┌───────────────────────────────────────────────────────────────┐
+│       Index: flat, hashed index of every included file        │
+└───────────────────────────────────────────────────────────────┘
+                             ...
+┌───────────────────────────────────────────────────────────────┐
+│ Symbols: structural outline (classes, interfaces, functions)  │
+└───────────────────────────────────────────────────────────────┘
+                             ...
+┌───────────────────────────────────────────────────────────────┐
+│    Edges: directed dependency graph of the codebase slice     │
+└───────────────────────────────────────────────────────────────┘
+                             ...
+┌───────────────────────────────────────────────────────────────┐
+│      Payload: exact source bytes in chunked demarcations      │
+└───────────────────────────────────────────────────────────────┘                                                                                                                          ...
+┌───────────────────────────────────────────────────────────────┐
+│                Trailer: whole-envelope sha256                 │
+└───────────────────────────────────────────────────────────────┘
+```
+
 Agents can instantly verify they are looking at unaltered code by running the `verify` command directly on the packet:
 ```bash
 mktxt verify review-context.txt
